@@ -12,32 +12,40 @@ const sectionItems = [
 
 export const metadata: Metadata = {
   title: "Subflow — UX Case Study",
-  description: "Subflow：面向视频创作者的 AI 字幕编辑工具。用户研究、产品设计与 MVP 交付全过程。",
+  description: "Subflow：面向视频创作者的 AI 字幕生成与编辑平台。用户研究、产品设计与 MVP 交付全过程。",
 };
 
 /* ── Data ─────────────────────────────────────────────── */
 
-const principles = [
-  {
-    id: "01",
-    title: "在错误发生前提供上下文",
-    desc: "",
-  },
-  {
-    id: "02",
-    title: "在验证阶段暴露不确定性",
-    desc: "",
-  },
-];
 
-const decisions = [
+const decisions: {
+  id: string;
+  title: string;
+  image: string;
+  paragraphs: string[];
+  bullets?: { title: string; desc: string }[];
+}[] = [
   {
     id: "01",
     title: "转录提示词",
     image: "/prompt.mp4",
     paragraphs: [
-      "AI 转录在处理垂直领域术语、嘉宾名称、网络用语与文化背景词时，识别错误率较高。根本原因在于模型在处理前缺乏对视频主题与词汇语境的了解。基于此，项目在配置阶段引入了自然语言提示词输入区域，允许创作者在转录开始前描述视频内容。该能力在语音识别模型 API 层面已经具备，但目前大多数面向创作者的工具会直接跳过该步骤进入转录。",
-      "为降低认知门槛，输入框内直接提供示例作为占位提示，例如“两位主持人评测摄影机，讨论动态范围、色彩科学与传感器尺寸”。用户无需阅读额外说明，即可直观理解输入预期及其对转录结果的影响。",
+      "AI 转录在处理品牌名、嘉宾姓名、垂直领域术语和网络词汇时，往往依赖音频本身进行判断。实际上，许多语音识别模型已支持在 API 层接收提示词或词汇上下文，但目前大多数工具仍未将这一功能产品化。",
+      "Subflow 将这一底层技术能力转化为直观的配置控件，并将其部署于视频上传后、转录启动前的关键任务节点，让用户能在生成前控制 AI 输出方向。为了降低认知门槛，界面以自然语言为主入口，并辅以结构化的参数设置：",
+    ],
+    bullets: [
+      {
+        title: "自然语言输入，降低表达成本",
+        desc: "支持用户以自然语言直接描述视频主题及核心术语，为初稿设定更明确的识别范围与语义边界。",
+      },
+      {
+        title: "占位示例，降低空白输入压力",
+        desc: "输入区域内置场景化的占位文本（例如：“两位主持人评测摄影机，讨论动态范围、色彩科学与传感器尺寸”），直观地引导用户理解输入规范，以及输入内容与转录结果之间的逻辑关联。",
+      },
+      {
+        title: "结构化快捷菜单，补充关键约束",
+        desc: "在主输入框周边提供 Language（语种）、Speaker（讲者标识）、Glossary（词汇表）等快捷配置项。作为自然语言描述的有效补充，避免长文本输入的冗余，提升整体配置效率。",
+      },
     ],
   },
   {
@@ -67,34 +75,6 @@ const decisions = [
       "主流短视频平台常在特定区域叠加界面元素，如互动按钮与平台自带字幕。若生成字幕落入这些区域，发布后将被遮挡，而此问题在编辑阶段往往不可见。",
       "为此，视频预览区内置了安全区叠加层。开启后，系统以遮罩形式呈现各平台的界面覆盖范围。创作者可依据目标发布平台切换对应的安全区，直接在预览中排查字幕位置冲突，不增加额外的操作负担。",
     ],
-  },
-];
-
-const phases = [
-  {
-    label: "配置",
-    paragraphs: [
-      "新建项目从上传文件或粘贴链接开始。创作者在提示词字段中以自然语言描述视频内容，并可通过语言、讲者、术语表等快捷项补充结构化参数。虽然提示词字段为非必填项，但对于包含特定专业词汇的内容，这是转录开始前影响最终准确率的关键操作。",
-    ],
-    image: null as string | null,
-    imageAlt: "",
-  },
-  {
-    label: "编辑",
-    paragraphs: [
-      "编辑器采用单一统一工作区的布局。转录稿位于界面中央，是所有校对工作发生的核心区域。视频预览位于右侧，提供实时画面参考。样式控制占据左侧面板，在视觉上保持低调，确保需要时随时可用。",
-      "AI 审阅、时间码编辑、讲者编辑和安全区预览全部集成在该界面内。触发 AI 审阅后，转录稿进入专注校对模式，低置信度词汇自动高亮，内联文字呈现修改建议。安全区预览通过视频面板上的开关进行切换。时间码和讲者编辑则直接在转录块上弹出内联编辑层。此外，编辑器内置了每行字符数（CPL）检测功能，超出上限的字幕会被实时标注，避免文本溢出问题在发布后才被发现。",
-    ],
-    image: "/editor.png" as string | null,
-    imageAlt: "编辑器界面",
-  },
-  {
-    label: "预览与导出",
-    paragraphs: [
-      "在最终导出前，创作者可以开启安全区叠加层，以遮罩形式核对目标平台的界面覆盖范围。确认字幕位置无误后，即可按照所需的格式导出最终文件。",
-    ],
-    image: null as string | null,
-    imageAlt: "",
   },
 ];
 
@@ -132,7 +112,7 @@ export default function SubflowCaseStudy() {
           </h1>
 
           <p className="text-secondary text-[16px] md:text-[17px] leading-[1.6] tracking-[-0.1px] mb-12">
-            面向视频创作者的 AI 字幕编辑工具
+            面向视频创作者的 AI 字幕生成与编辑平台
           </p>
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-y-6 gap-x-4 pt-8 border-t border-edge">
@@ -160,7 +140,7 @@ export default function SubflowCaseStudy() {
           {/* 项目概述 */}
           <Section id="overview" label="项目概述">
             <p className="body-p">
-              Subflow 是一款人工智能驱动的字幕编辑工具，旨在减轻 AI 转录后的人工校对负担。通过上下文输入与置信度可视化，帮助创作者更高效地处理 AI 输出结果。
+              Subflow 是一款面向视频创作者的 AI 字幕生成与编辑平台。通过"转录前上下文介入"与"转录后置信度可视化"设计，协助创作者完成音视频转录、字幕校对编辑，将 AI 转录结果高效转化为符合发布标准的专业视频字幕。
             </p>
             <div className="mt-6">
               <LazyVideo
@@ -175,10 +155,10 @@ export default function SubflowCaseStudy() {
           {/* 问题背景 */}
           <Section id="problem" label="问题背景">
             <p className="body-p">
-              随着短视频平台内容更新节奏持续加快，AI 转录已显著缩短字幕生成所需的时间。当前市场的工具已具备自动转录、讲者识别、动态字幕与模板化包装等功能。
+              在短视频与流媒体内容高频更迭的背景下，视频制作效率已成为创作者的核心竞争力。目前的音视频处理工具普遍集成了 AI 自动转录和基础字幕包装功能，但在实际生产环境中，字幕不仅是语音的文字映射，还承载着信息传达、视觉呈现与节奏控制的多重职能。
             </p>
             <p className="body-p">
-              然而，对创作者而言，字幕制作并非仅限于生成文本。在实际工作流中，专有词汇识别、时间码调整、字幕样式设置等后续编辑需求依然存在。因此，本项目的关注点在于：在 AI 已经达到了一定的生成效率前提下，字幕工作流中仍存在哪些影响编辑体验的核心问题。
+              合格的视频字幕需同时满足<strong className="text-fg font-semibold">文本准确性</strong>、<strong className="text-fg font-semibold">时间轴对齐</strong>、<strong className="text-fg font-semibold">视觉样式表达</strong>以及<strong className="text-fg font-semibold">跨平台发布适配</strong>等多维度标准。因此，现有的 AI 自动转录能力并不能完全覆盖创作者的完整工作流。如何在自动转录的基础上，优化生成后的文本处理与视觉调整流程，是当前字幕编辑体验中的关键课题。
             </p>
           </Section>
 
@@ -186,14 +166,20 @@ export default function SubflowCaseStudy() {
           <Section id="research" label="研究与发现">
             <SubSection title="竞品分析">
               <p className="body-p">
-                当前市场的相关工具主要分为两类：转录优先型（如 Descript、Otter）与创作者优先型（如 VEED、Submagic、Captions）。前者侧重准确率与文稿处理，视觉样式定制能力有限；后者侧重动态字幕与视觉包装，但转写准确率参差不齐。两类产品分别优化了工作流的不同阶段，但覆盖范围都受限于自身定位。
+                当前市场的相关工具大致可分为两类：<strong className="text-fg font-semibold">转录与文稿导向</strong>（如 Descript、Otter）与<strong className="text-fg font-semibold">创作与发布导向</strong>（如 VEED、Submagic、Captions）。前者侧重高准确率的文本转写与文稿级编辑，视觉样式定制能力有限；后者侧重动态字幕与视觉包装，对转录初稿的细致校对支持不足。
+              </p>
+              <p className="body-p">
+                由此可见，当自动转录逐渐成为行业基础能力，产品的核心差异点已由"自动生成速度"转向"生成结果的后续处理体验"。这为兼顾文本校对与视频呈现的综合性字幕编辑平台提供了设计机会。
               </p>
               <CompetitiveMatrix />
             </SubSection>
 
             <SubSection title="用户研究">
               <p className="body-p">
-                通过对 9 位视频创作者进行开放式调研，并要求受访者还原最近一次的字幕制作流程，结果显示，校对环节占据了总制作时间的 30% 至 50%。受访者的反馈集中揭示了几个反复出现的问题：AI 容易错误识别网络词汇与文化背景词，且相同词汇会在不同视频中重复出错；时间码调整是最耗时的单一步骤，主要原因是需要反复聆听音频以对齐时间。多位受访者明确指出，理想的工具应当能够主动标记潜在错误位置，而非依赖人工逐句排查。
+                对 9 位视频创作者进行开放式访谈，并要求受访者还原最近一次的字幕制作流程。
+              </p>
+              <p className="body-p">
+                结果显示，主要耗时集中在<strong className="text-fg font-semibold">文本校对</strong>与<strong className="text-fg font-semibold">时间码调整</strong>。其中文本校对约占总制作时间的 <strong className="text-fg font-semibold">30% 至 50%</strong>，主要错误源于系统对网络热词、文化背景词、专有名词及品牌名称的误识别。时间码调整则需要创作者在预览与微调之间反复切换，以确认字幕节奏是否与音频和画面匹配，交互成本极高。
               </p>
             </SubSection>
 
@@ -205,43 +191,20 @@ export default function SubflowCaseStudy() {
           {/* 核心洞察 */}
           <Section id="insight" label="核心洞察">
             <p className="body-p">
-              研究后发现，问题主要集中在两个干预点。
+              将竞品分析与用户研究进一步归纳后，可以看到字幕编辑的体验问题并不只发生在自动转录本身，而是贯穿于<strong className="text-fg font-semibold">生成前输入、生成后校验，以及从文本到视频成品的编辑承接</strong>三个层面。
             </p>
             <p className="body-p">
-              <strong className="text-fg font-bold">上游层面，AI 缺乏上下文。</strong>模型在处理视频时对主题、讲者和词汇缺乏背景认知，导致部分错误在转录生成前就已存在。
+              <strong className="text-fg font-bold">上游输入层：AI 缺乏任务上下文。</strong>模型在处理视频时，对主题、讲者、专业词汇和文化语境缺乏背景认知，导致部分可预防错误在转录生成阶段产生。
             </p>
             <p className="body-p">
-              <strong className="text-fg font-bold">下游层面，用户缺乏反馈信号。</strong>即使整体转录准确率较高，创作者在编辑阶段也无法准确定位问题区域，从而不得不对所有字幕投入均等的注意力。
+              <strong className="text-fg font-bold">结果校验层：AI 输出的不确定性没有转化为用户可用的反馈信号。</strong>字幕生成后，创作者难以识别校对优先级，只能对整段字幕投入均等注意力，导致文本校对仍然占用大量制作时间。
             </p>
             <p className="body-p">
-              因此，核心痛点不仅在于 AI 准确率的物理上限，更在于整个工作流缺少针对错误产生前与错误验证时的有效干预机制。
+              <strong className="text-fg font-bold">编辑整合层：转录结果与最终视频成品之间缺少连续的编辑支持。</strong>自动转录生成的是文本初稿，但创作者真正需要的是能够进入视频成片流程的字幕资产。
             </p>
-          </Section>
-
-          {/* 设计原则 */}
-          <Section id="principles" label="设计原则">
-            <div className="flex flex-col gap-5 pb-5">
             <p className="body-p">
-            针对上述洞察，本产品确立了两项核心设计原则：
+              因此，Subflow 的设计重点不是继续强化自动生成，而是在 AI 字幕流程中建立<strong className="text-fg font-semibold">清晰的输出验证机制与一体化编辑体验</strong>：生成前让任务上下文参与转录判断，生成后将模型置信度转化为可感知的视觉反馈，并通过连续的编辑流程帮助创作者将转录初稿处理为可发布的视频字幕。
             </p>
-              {principles.map((p) => (
-                <div key={p.id} className="flex gap-5 ">
-                  <span className="shrink-0 text-muted text-[12px] tabular-nums pt-0.5 w-5">
-                    {p.id}
-                  </span>
-                  <div className="flex flex-col gap-1">
-                    <span className="text-fg text-[15px] font-semibold tracking-[-0.01em]">
-                      {p.title}
-                    </span>
-                    {p.desc && (
-                      <span className="text-secondary text-[15px] leading-[1.8] tracking-[-0.2px]">
-                        {p.desc}
-                      </span>
-                    )}
-                  </div>
-                </div>
-              ))}
-            </div>
             <ProblemStructure />
           </Section>
 
@@ -265,6 +228,18 @@ export default function SubflowCaseStudy() {
                       <p key={i} className="body-p">{p}</p>
                     ))}
                   </div>
+                  {d.bullets && (
+                    <div className="flex flex-col gap-4 mt-4">
+                      {d.bullets.map((b, i) => (
+                        <div key={i} className="flex gap-4">
+                          <span className="shrink-0 text-muted text-[13px] pt-0.5">—</span>
+                          <p className="body-p">
+                            <strong className="text-fg font-semibold">{b.title}</strong>：{b.desc}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+                  )}
                   {d.image && (
                     <div className="mt-6 pb-10 md:pb-12">
                       <LazyVideo
@@ -279,7 +254,7 @@ export default function SubflowCaseStudy() {
             </div>
           </Section>
 
-        
+
 
           {/* 回顾与反思 */}
           <Section id="reflection" label="回顾与反思">
@@ -481,44 +456,45 @@ function WorkflowTable() {
 
 function ProblemStructure() {
   const W = 680;
-  const H = 460;
+  const H = 480;
   const accent = "var(--color-accent)";
   const fg = "var(--color-fg)";
   const edge = "var(--color-edge)";
   const muted = "var(--color-muted)";
 
   const stages = ["上传", "转录", "校对", "导出"];
-  const boxW = 130;
+  const boxW = 150;
   const boxH = 48;
-  const startX = 30;
+  const startX = 10;
   const gap = (W - startX * 2 - boxW * stages.length) / (stages.length - 1);
   const xs = stages.map((_, i) => startX + i * (boxW + gap));
 
-  const upstreamIdx = 1;
-  const downstreamIdx = 2;
-
   const workflowY = 30;
-  const problemY = 150;
-  const principleY = 320;
-  const zoneW = xs[upstreamIdx] + boxW - xs[0];
+  const insightY = 150;
+  const designY = 320;
   const zoneH = 92;
 
   const groups = [
     {
-      x: xs[0],
-      targetIdx: upstreamIdx,
-      problemEyebrow: "上游问题",
-      problemTitle: "AI 缺少上下文",
-      principleEyebrow: "设计原则 01",
-      principleTitle: "事前干预",
+      stageIdx: 1,
+      eyebrow: "上游输入层",
+      problem: "AI 缺乏任务上下文",
+      designEyebrow: "设计方向 01",
+      designTitle: "事前干预",
     },
     {
-      x: xs[downstreamIdx],
-      targetIdx: downstreamIdx,
-      problemEyebrow: "下游问题",
-      problemTitle: "用户缺少反馈信号",
-      principleEyebrow: "设计原则 02",
-      principleTitle: "暴露不确定性",
+      stageIdx: 2,
+      eyebrow: "结果校验层",
+      problem: "缺少反馈信号",
+      designEyebrow: "设计方向 02",
+      designTitle: "暴露不确定性",
+    },
+    {
+      stageIdx: 3,
+      eyebrow: "编辑整合层",
+      problem: "缺少编辑承接",
+      designEyebrow: "设计方向 03",
+      designTitle: "一体化编辑",
     },
   ];
 
@@ -528,11 +504,11 @@ function ProblemStructure() {
         viewBox={`0 0 ${W} ${H}`}
         className="w-full h-auto block"
         role="img"
-        aria-label="设计原则结构图：从工作流问题映射到对应设计原则"
+        aria-label="核心洞察结构图：从工作流阶段映射到问题层级与设计方向"
       >
         {/* Workflow row (top) */}
         {stages.map((s, i) => {
-          const isHighlight = i === upstreamIdx || i === downstreamIdx;
+          const isHighlight = i > 0;
           return (
             <g key={s}>
               <rect
@@ -550,8 +526,8 @@ function ProblemStructure() {
                 textAnchor="middle"
                 fontFamily="var(--font-sf-pro)"
                 fontSize="14"
-                fontWeight={isHighlight ? 700 : 500}
-                fill={fg}
+                fontWeight={isHighlight ? 700 : 400}
+                fill={isHighlight ? fg : muted}
               >
                 {s}
               </text>
@@ -576,43 +552,44 @@ function ProblemStructure() {
           );
         })}
 
-        {/* Problem + Principle groups */}
+        {/* Insight + Design groups */}
         {groups.map((g, i) => {
-          const stageCenterX = xs[g.targetIdx] + boxW / 2;
-          const zoneCenterX = g.x + zoneW / 2;
+          const stageCenterX = xs[g.stageIdx] + boxW / 2;
+          const zoneX = xs[g.stageIdx];
+          const zoneCenterX = zoneX + boxW / 2;
           return (
             <g key={i}>
-              {/* Workflow -> Problem connector */}
+              {/* Stage -> Insight connector */}
               <line
                 x1={stageCenterX}
                 y1={workflowY + boxH}
                 x2={stageCenterX}
-                y2={problemY}
+                y2={insightY}
                 stroke={muted}
                 strokeWidth={1}
                 strokeDasharray="3 3"
               />
 
-              {/* Problem zone */}
-              <rect x={g.x} y={problemY} width={zoneW} height={zoneH} fill="none" stroke={edge} strokeWidth={1} />
-              <text x={zoneCenterX} y={problemY + 30} textAnchor="middle" fontFamily="var(--font-sf-pro)" fontSize="9" letterSpacing="2.5" fontWeight={600} fill={muted}>
-                {g.problemEyebrow}
+              {/* Insight zone */}
+              <rect x={zoneX} y={insightY} width={boxW} height={zoneH} fill="none" stroke={edge} strokeWidth={1} />
+              <text x={zoneCenterX} y={insightY + 28} textAnchor="middle" fontFamily="var(--font-sf-pro)" fontSize="9" letterSpacing="2" fontWeight={600} fill={muted}>
+                {g.eyebrow}
               </text>
-              <text x={zoneCenterX} y={problemY + 62} textAnchor="middle" fontFamily="var(--font-sf-pro)" fontSize="17" fontWeight={700} fill={fg}>
-                {g.problemTitle}
+              <text x={zoneCenterX} y={insightY + 60} textAnchor="middle" fontFamily="var(--font-sf-pro)" fontSize="14" fontWeight={700} fill={fg}>
+                {g.problem}
               </text>
 
-              {/* Problem -> Principle connector with arrowhead */}
+              {/* Insight -> Design connector with arrowhead */}
               <line
                 x1={zoneCenterX}
-                y1={problemY + zoneH}
+                y1={insightY + zoneH}
                 x2={zoneCenterX}
-                y2={principleY}
+                y2={designY}
                 stroke={muted}
                 strokeWidth={1.25}
               />
               <polyline
-                points={`${zoneCenterX - 5},${principleY - 6} ${zoneCenterX},${principleY} ${zoneCenterX + 5},${principleY - 6}`}
+                points={`${zoneCenterX - 5},${designY - 6} ${zoneCenterX},${designY} ${zoneCenterX + 5},${designY - 6}`}
                 fill="none"
                 stroke={muted}
                 strokeWidth={1.25}
@@ -620,13 +597,13 @@ function ProblemStructure() {
                 strokeLinejoin="round"
               />
 
-              {/* Principle zone (only accent in the diagram) */}
-              <rect x={g.x} y={principleY} width={zoneW} height={zoneH} fill={fg} fillOpacity={0.06} stroke={edge} strokeWidth={1} />
-              <text x={zoneCenterX} y={principleY + 30} textAnchor="middle" fontFamily="var(--font-sf-pro)" fontSize="9" letterSpacing="2.5" fontWeight={600} fill={accent}>
-                {g.principleEyebrow}
+              {/* Design zone */}
+              <rect x={zoneX} y={designY} width={boxW} height={zoneH} fill={fg} fillOpacity={0.06} stroke={edge} strokeWidth={1} />
+              <text x={zoneCenterX} y={designY + 28} textAnchor="middle" fontFamily="var(--font-sf-pro)" fontSize="9" letterSpacing="2" fontWeight={600} fill={accent}>
+                {g.designEyebrow}
               </text>
-              <text x={zoneCenterX} y={principleY + 62} textAnchor="middle" fontFamily="var(--font-sf-pro)" fontSize="17" fontWeight={700} fill={fg}>
-                {g.principleTitle}
+              <text x={zoneCenterX} y={designY + 60} textAnchor="middle" fontFamily="var(--font-sf-pro)" fontSize="14" fontWeight={700} fill={fg}>
+                {g.designTitle}
               </text>
             </g>
           );
@@ -776,4 +753,3 @@ function CompetitiveMatrix() {
     </div>
   );
 }
-
