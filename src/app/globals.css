@@ -1,27 +1,32 @@
 @import "tailwindcss";
 
 @theme {
-  /* ── Semantic color tokens (Notion-warm light) ────────────── */
-  --color-bg:           #fbfaf7;   /* paper-warm off-white         */
-  --color-fg:           #191918;   /* warm near-black              */
-  --color-accent:       #191918;   /* (intentionally same as fg)   */
-  --color-surface:      #f1efeb;   /* Notion-style tag / block fill */
-  --color-surface-2:    #e7e5df;   /* stronger surface             */
-  --color-secondary:    #2c2b29;   /* warm dark gray for body      */
-  --color-muted:        #6f6d66;   /* warm grey for meta           */
-  --color-tertiary:     #a8a59f;   /* faint warm grey              */
-  --color-edge:         #ebeae6;   /* hairline dividers            */
-  --color-edge-md:      #c5c3bc;   /* chip borders                 */
-  --color-edge-lg:      #8c8a82;   /* strong borders, decorative   */
-  --color-edge-hover:   #4a4945;   /* border hover state           */
+  /* ── Semantic color tokens (aligned with homepage fx-* palette) ─
+     Case-study pages read on the same neutral surface as the homepage
+     so the two never feel like different products. */
+  --color-bg:           #ffffff;   /* homepage white                */
+  --color-fg:           #2a2a2a;   /* homepage foreground           */
+  --color-accent:       #2a2a2a;   /* (intentionally same as fg)    */
+  --color-surface:      #f7f7f7;   /* subtle tile fill              */
+  --color-surface-2:    #eeeeee;   /* stronger surface / media wrap */
+  --color-secondary:    #2a2a2a;   /* body copy                     */
+  --color-muted:        #898989;   /* meta / eyebrow                */
+  --color-tertiary:     #c0c0c0;   /* faint grey                    */
+  --color-edge:         #e8e8e8;   /* hairline dividers             */
+  --color-edge-md:      #d5d5d5;   /* chip borders                  */
+  --color-edge-lg:      #a8a8a8;   /* strong borders, decorative    */
+  --color-edge-hover:   #4a4945;   /* border hover state            */
 }
 
 :root {
-  --font-sans: "SF Pro Display", -apple-system, BlinkMacSystemFont,
-    "Helvetica Neue", Arial, sans-serif;
+  /* PingFang SC is the primary UI font (Latin + CJK). Jakarta is reserved
+     for the hero display headline only — see --font-jakarta. */
+  --font-sans: var(--pingfang-sc, "PingFang SC"), "Source Han Sans SC",
+    "Microsoft YaHei", -apple-system, BlinkMacSystemFont, "Helvetica Neue",
+    Arial, sans-serif;
   --font-sf-pro: var(--font-sans);
-  --font-siyuan: var(--noto-sc, "Noto Sans SC"), "Source Han Sans SC",
-    "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-siyuan: var(--pingfang-sc, "PingFang SC"), "Source Han Sans SC",
+    "Microsoft YaHei", sans-serif;
 
   /* ── Notion-style tag tints — lighter, softer pastels ─────── */
   --tag-blue-bg:   #e8f2f7;
@@ -38,6 +43,21 @@
   --tag-gray-fg:   #767569;
 
   --container-px: clamp(20px, 4.4vw, 64px);
+
+  /* ── Figma homepage rebuild tokens (fx-*) ── */
+  --fx-bg:              #ffffff;
+  --fx-fg:              #2a2a2a;
+  --fx-fg-muted:        #898989;
+  --fx-surface-subtle:  #f7f7f7;   /* placeholder tiles / hero visuals */
+  --fx-surface-card:    #eeeeee;   /* media wrappers                   */
+  --fx-border-card:     #e8e8e8;
+  --fx-wrap-max:        650px;
+  --fx-wrap-pad:        24px;
+  --font-jakarta:       var(--plus-jakarta, "Plus Jakarta Sans"),
+                        var(--geist-sans, "Geist"),
+                        -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-pingfang:      var(--pingfang-sc, "PingFang SC"),
+                        "Source Han Sans SC", "Microsoft YaHei", sans-serif;
 
   /* Fluid vertical rhythm — varied by section weight */
   --space-brand-top:    clamp(36px,  5vw,   80px);
@@ -65,14 +85,15 @@
   html,
   body {
     height: 100%;
-    background: var(--color-bg);
-    color: var(--color-fg);
+    background: var(--fx-bg);
+    color: var(--fx-fg);
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
-    /* SF Pro Display for Latin; falls through to Noto Sans SC for CJK glyphs */
-    font-family: "SF Pro Display", -apple-system, BlinkMacSystemFont,
-      "Helvetica Neue", Arial, var(--noto-sc, "Noto Sans SC"),
-      "Source Han Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+    /* PingFang SC covers both Latin + CJK — matches doc §4 (PingFang is
+       the primary UI font; Jakarta is used only for the hero H1). */
+    font-family: var(--pingfang-sc, "PingFang SC"), "Source Han Sans SC",
+      "Microsoft YaHei", -apple-system, BlinkMacSystemFont, "Helvetica Neue",
+      Arial, sans-serif;
   }
 
   ::selection {
@@ -81,14 +102,16 @@
   }
 }
 
-/* ─── Reading typography (case study) ─── */
+/* ─── Reading typography (case study) ───
+   Larger and darker than the homepage 14/24 to favor extended reading —
+   case-study prose runs for pages, so it needs its own weight class. */
 @layer components {
   .body-p {
-    color: var(--color-secondary);
+    color: var(--fx-fg);
     font-size: 16px;
-    line-height: 1.85;
-    letter-spacing: -0.1px;
-    font-family: var(--font-siyuan);
+    line-height: 28px;
+    font-weight: 500;
+    font-family: var(--font-pingfang);
   }
 
   .container-x {
@@ -142,6 +165,24 @@
     0 20px 40px -16px rgba(10, 10, 10, 0.06);
 }
 
+/* ─── Skills & Tools marquee ───
+   Two identical tracks flex-side-by-side. Translating the wrapper by -50%
+   swaps one track for the other, giving a seamless infinite loop. */
+@keyframes skills-marquee {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(-50%, 0, 0); }
+}
+.animate-skills-marquee {
+  animation: skills-marquee 32s linear infinite;
+  will-change: transform;
+}
+.animate-skills-marquee:hover {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-skills-marquee { animation: none; }
+}
+
 /* ─── Static underline link (no hover) ─── */
 .link-underline {
   position: relative;
@@ -159,4 +200,64 @@
   height: 1px;
   background: currentColor;
   opacity: 0.4;
+}
+
+/* ─── Skills video-link tooltip ─── */
+.skills-video-link::before,
+.skills-video-link::after {
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, 4px);
+  transition: opacity 180ms ease-out, transform 180ms ease-out;
+}
+.skills-video-link::before {
+  content: attr(data-tooltip);
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 10px);
+  background: #0a0a0a;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  padding: 7px 10px;
+  border-radius: 6px;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px -2px rgba(0, 0, 0, 0.18);
+}
+.skills-video-link::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 5px);
+  width: 8px;
+  height: 8px;
+  background: #0a0a0a;
+  transform: translate(-50%, 4px) rotate(45deg);
+  border-radius: 1.5px;
+}
+.skills-video-link:hover::before,
+.skills-video-link:focus-visible::before {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+.skills-video-link:hover::after,
+.skills-video-link:focus-visible::after {
+  opacity: 1;
+  transform: translate(-50%, 0) rotate(45deg);
+}
+
+/* ─── Reveal-on-enter — pre-hidden until useReveal animates them in ─── */
+[data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 24px, 0);
+  will-change: opacity, transform;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+    will-change: auto;
+  }
 }

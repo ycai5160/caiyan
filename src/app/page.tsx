@@ -1,17 +1,21 @@
 import Nav from "@/components/Nav";
-import UxCaseStudy from "@/components/UxCaseStudy";
-import WebDesignSection from "@/components/WebDesignSection";
-import SkillSection from "@/components/SkillSection";
-import Footer from "@/components/Footer";
+import Hero from "@/components/Hero";
+import ProjectSubflow from "@/components/ProjectSubflow";
+import WebsiteSection from "@/components/WebsiteSection";
+import SkillsSection from "@/components/SkillsSection";
+import SiteFooter from "@/components/SiteFooter";
 
 export default function Home() {
   return (
     <main id="top">
-      <Nav />
-      <UxCaseStudy />
-      <WebDesignSection />
-      <SkillSection />
-      <Footer />
+      <div className="mx-auto w-full max-w-[680px] px-4 py-4 sm:px-6 sm:py-6 bg-white">
+        <Nav />
+        <Hero />
+        <ProjectSubflow />
+        <WebsiteSection />
+        <SkillsSection />
+        <SiteFooter />
+      </div>
     </main>
   );
 }

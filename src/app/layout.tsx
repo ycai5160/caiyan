@@ -1,19 +1,33 @@
 import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/next";
-import { Noto_Sans_SC, Geist } from "next/font/google";
+import { Geist, Plus_Jakarta_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import LenisProvider from "@/components/LenisProvider";
 
-const notoSansSC = Noto_Sans_SC({
-  subsets: ["latin"],
-  weight: ["400", "500", "700"],
-  variable: "--noto-sc",
+const pingFang = localFont({
+  variable: "--pingfang-sc",
   display: "swap",
+  src: [
+    { path: "../../public/fonts/PingFang-ExtraLight.ttf", weight: "200", style: "normal" },
+    { path: "../../public/fonts/PingFang-Light.ttf",      weight: "300", style: "normal" },
+    { path: "../../public/fonts/PingFang-Regular.ttf",    weight: "400", style: "normal" },
+    { path: "../../public/fonts/PingFang-Medium.ttf",     weight: "500", style: "normal" },
+    { path: "../../public/fonts/PingFang-Bold.ttf",       weight: "700", style: "normal" },
+    { path: "../../public/fonts/PingFang-Heavy.ttf",      weight: "900", style: "normal" },
+  ],
 });
 
 const geist = Geist({
   subsets: ["latin"],
   variable: "--geist-sans",
+  display: "swap",
+});
+
+const plusJakarta = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  variable: "--plus-jakarta",
   display: "swap",
 });
 
@@ -30,7 +44,8 @@ export default function RootLayout({
   return (
     <html
       lang="zh-CN"
-      className={`${notoSansSC.variable} ${geist.variable}`}
+      className={`${pingFang.variable} ${geist.variable} ${plusJakarta.variable}`}
+      suppressHydrationWarning
     >
       <body>
         <LenisProvider>{children}</LenisProvider>

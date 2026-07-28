@@ -190,7 +190,7 @@ export default function DevelopFrame() {
           aria-label="Claude"
         >
           <Image
-            src="/Claude.png"
+            src="/hero/Claude.png"
             alt="Claude"
             width={32}
             height={32}
@@ -211,7 +211,7 @@ export default function DevelopFrame() {
           aria-label="OpenAI Codex"
         >
           <Image
-            src="/Codex.png"
+            src="/hero/Codex.png"
             alt="Codex"
             width={32}
             height={32}
@@ -231,7 +231,7 @@ export default function DevelopFrame() {
           aria-label="Gemini"
         >
           <Image
-            src="/Gemini.png"
+            src="/hero/Gemini.png"
             alt="Gemini"
             width={32}
             height={32}

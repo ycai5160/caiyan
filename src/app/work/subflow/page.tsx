@@ -28,7 +28,7 @@ const decisions: {
   {
     id: "01",
     title: "转录提示词",
-    image: "/prompt.mp4",
+    image: "/subflow/prompt.mp4",
     paragraphs: [
       "AI 转录在处理品牌名、嘉宾姓名、垂直领域术语和网络词汇时，往往依赖音频本身进行判断。实际上，许多语音识别模型已支持在 API 层接收提示词或词汇上下文，但目前大多数工具仍未将这一功能产品化。",
       "Subflow 将这一底层技术能力转化为直观的配置控件，并将其部署于视频上传后、转录启动前的关键任务节点，让用户能在生成前控制 AI 输出方向。为了降低认知门槛，界面以自然语言为主入口，并辅以结构化的参数设置：",
@@ -51,7 +51,7 @@ const decisions: {
   {
     id: "02",
     title: "AI 置信度可视化",
-    image: "/confidence.mp4",
+    image: "/subflow/confidence.mp4",
     paragraphs: [
       "即便具备上游上下文，AI 转录仍无法完全避免误差。研究表明，用户耗时的核心不在于修改动作本身，而在于无法预判错误位置，进而导致注意力被平均分配至所有输出结果。",
       "设计重点因此转化为：如何协助用户更高效地验证 AI 输出，而非一味追求绝对准确。语音转录模型会为生成的每个词汇计算置信度分数，本设计将这一通常被隐藏的不确定性转化为导航信息，从而在模型不完美的前提下提升工作效率。",
@@ -61,7 +61,7 @@ const decisions: {
   {
     id: "03",
     title: "时间码与讲者编辑",
-    image: "/timecode.mp4",
+    image: "/subflow/timecode.mp4",
     paragraphs: [
       "用户调研指出，时间码调整耗时最长。传统时间轴拖拽高度依赖视觉估算，用户需经历拖拽、试听、微调、再次预览的循环，时间成本较高。",
       "当前 MVP 版本将时间调整拆解为两个明确步骤：利用双柄滑块快速锁定范围，并通过微调按钮以 1 帧为单位进行精准控制。这种分步操作将模糊估算转化为具备高控制感的过程，有效减少了反复预览的次数。",
@@ -70,7 +70,7 @@ const decisions: {
   {
     id: "04",
     title: "安全区预览",
-    image: "/safezone.mp4",
+    image: "/subflow/safezone.mp4",
     paragraphs: [
       "主流短视频平台常在特定区域叠加界面元素，如互动按钮与平台自带字幕。若生成字幕落入这些区域，发布后将被遮挡，而此问题在编辑阶段往往不可见。",
       "为此，视频预览区内置了安全区叠加层。开启后，系统以遮罩形式呈现各平台的界面覆盖范围。创作者可依据目标发布平台切换对应的安全区，直接在预览中排查字幕位置冲突，不增加额外的操作负担。",
@@ -86,36 +86,36 @@ export default function SubflowCaseStudy() {
       <CaseSideNav items={sectionItems} />
 
       {/* ── Sticky nav ── */}
-      <nav className="sticky top-0 z-50 border-b border-edge bg-bg/80 backdrop-blur-md">
+      <nav className="sticky top-0 z-50 border-b border-[color:var(--fx-border-card)] bg-white/80 backdrop-blur-md">
         <div className="max-w-[680px] mx-auto px-6 md:px-0 h-[52px] flex items-center justify-between">
-          <Link href="/#ux" className="text-muted text-[13px]">
+          <Link href="/#ux" className="text-[12px] font-medium leading-5 text-[color:var(--fx-fg-muted)]">
             ← Work
           </Link>
-          <span className="text-muted text-[12px]">约 5 分钟</span>
+          <span className="text-[11px] font-medium leading-5 text-[color:var(--fx-fg-muted)]">约 5 分钟</span>
         </div>
       </nav>
 
       <article className="max-w-[680px] mx-auto px-6 md:px-0 pt-14 md:pt-20 pb-28 md:pb-36">
 
         {/* ── Header ── */}
-        <header className="mb-14 md:mb-18">
-          {/* Article category — quiet eyebrow above title */}
-          <p className="text-muted text-[13px] mb-6">
+        <header className="mb-14 md:mb-16">
+          {/* Article eyebrow — matches homepage SectionLabel weight/scale */}
+          <p className="mb-6 text-[11px] font-medium uppercase tracking-[0.16em] text-[color:var(--fx-fg-muted)]">
             UX Design · 个人项目
           </p>
 
           <h1
-            className="font-semibold leading-[1.05] tracking-[-0.03em] text-fg mb-4"
-            style={{ fontSize: "clamp(32px, 5.5vw, 52px)" }}
+            className="font-[family-name:var(--font-jakarta)] font-semibold leading-none tracking-[-0.03em] text-[color:var(--fx-fg)] mb-4"
+            style={{ fontSize: "clamp(32px, 5vw, 40px)" }}
           >
             Subflow
           </h1>
 
-          <p className="text-secondary text-[16px] md:text-[17px] leading-[1.6] tracking-[-0.1px] mb-12">
+          <p className="mb-12 text-[14px] font-medium leading-6 text-[color:var(--fx-fg-muted)]">
             面向视频创作者的 AI 字幕生成与编辑平台
           </p>
 
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-y-6 gap-x-4 pt-8 border-t border-edge">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-y-6 gap-x-4 pt-8 border-t border-[color:var(--fx-border-card)]">
             {[
               { label: "角色", value: "独立设计师" },
               { label: "阶段", value: "MVP" },
@@ -123,10 +123,10 @@ export default function SubflowCaseStudy() {
               { label: "年份", value: "2026" },
             ].map(({ label, value }) => (
               <div key={label} className="flex flex-col gap-1.5">
-                <span className="text-muted text-[11px] md:text-[12px]">
+                <span className="text-[11px] font-medium uppercase tracking-[0.12em] text-[color:var(--fx-fg-muted)]">
                   {label}
                 </span>
-                <span className="text-fg text-[14px] tracking-[-0.01em]">
+                <span className="text-[14px] font-medium leading-5 text-[color:var(--fx-fg)]">
                   {value}
                 </span>
               </div>
@@ -144,10 +144,10 @@ export default function SubflowCaseStudy() {
             </p>
             <div className="mt-6">
               <LazyVideo
-                src="/demo.webm"
-                poster="/demo-poster.webp"
+                src="/subflow/demo.webm"
+                poster="/subflow/demo-poster.webp"
                 className="w-full"
-                style={{ border: "1px solid var(--color-edge)" }}
+                style={{ border: "1px solid var(--fx-border-card)" }}
               />
             </div>
           </Section>
@@ -212,15 +212,14 @@ export default function SubflowCaseStudy() {
           <Section id="design" label="核心设计">
             <div className="flex flex-col">
               {decisions.map((d) => (
-                <div key={d.id} className="pt-10 md:pt-12 border-t border-edge first:border-t-0 first:pt-0">
+                <div key={d.id} className="pt-10 md:pt-12 border-t border-[color:var(--fx-border-card)] first:border-t-0 first:pt-0">
                   <span
                     aria-hidden="true"
-                    className="block font-semibold leading-none select-none mb-3 tracking-[-0.04em]"
-                    style={{ fontSize: "clamp(48px, 8vw, 72px)", color: "var(--color-edge-lg)" }}
+                    className="mb-3 block font-[family-name:var(--font-jakarta)] text-[11px] font-medium uppercase leading-none tracking-[0.16em] text-[color:var(--fx-fg-muted)]"
                   >
                     {d.id}
                   </span>
-                  <h3 className="text-fg text-[20px] md:text-[22px] font-semibold tracking-[-0.02em] leading-[1.25] mb-7">
+                  <h3 className="mb-7 text-[20px] font-black leading-5 text-[color:var(--fx-fg)]">
                     {d.title}
                   </h3>
                   <div className="flex flex-col gap-4">
@@ -232,9 +231,9 @@ export default function SubflowCaseStudy() {
                     <div className="flex flex-col gap-4 mt-4">
                       {d.bullets.map((b, i) => (
                         <div key={i} className="flex gap-4">
-                          <span className="shrink-0 text-muted text-[13px] pt-0.5">—</span>
+                          <span className="shrink-0 pt-0.5 text-[13px] text-[color:var(--fx-fg-muted)]">—</span>
                           <p className="body-p">
-                            <strong className="text-fg font-semibold">{b.title}</strong>：{b.desc}
+                            <strong className="font-semibold text-[color:var(--fx-fg)]">{b.title}</strong>：{b.desc}
                           </p>
                         </div>
                       ))}
@@ -245,7 +244,7 @@ export default function SubflowCaseStudy() {
                       <LazyVideo
                         src={d.image}
                         className="w-full"
-                        style={{ border: "1px solid var(--color-edge)" }}
+                        style={{ border: "1px solid var(--fx-border-card)" }}
                       />
                     </div>
                   )}
@@ -265,7 +264,7 @@ export default function SubflowCaseStudy() {
               目前项目仍存在一处设计缺口：提示词输入缺乏明确的反馈回路。用户提供上下文后，系统未能直观展示哪些转录结果因此得到了优化。这种干预效果的不可见性，增加了用户建立系统信任的难度。
             </p>
             <SubSection title="后续方向">
-              <div className="border-y border-edge divide-y divide-edge">
+              <div className="border-y border-[color:var(--fx-border-card)] divide-y divide-[color:var(--fx-border-card)]">
                 {[
                   {
                     title: "多语言支持",
@@ -277,11 +276,11 @@ export default function SubflowCaseStudy() {
                   },
                 ].map((item) => (
                   <div key={item.title} className="flex gap-5 py-5">
-                    <div className="flex flex-col gap-1">
-                      <span className="text-fg text-[15px] font-semibold tracking-[-0.01em]">
+                    <div className="flex flex-col gap-1.5">
+                      <span className="text-[14px] font-semibold leading-5 text-[color:var(--fx-fg)]">
                         {item.title}
                       </span>
-                      <span className="text-secondary text-[15px] leading-[1.8] tracking-[-0.2px]">
+                      <span className="text-[14px] font-medium leading-6 text-[color:var(--fx-fg-muted)]">
                         {item.desc}
                       </span>
                     </div>
@@ -294,11 +293,11 @@ export default function SubflowCaseStudy() {
         </div>
 
         {/* ── Footer nav ── */}
-        <div className="mt-20 md:mt-24 pt-8 border-t border-edge flex items-center justify-between">
-          <Link href="/#ux" className="text-muted text-[13px]">
+        <div className="mt-20 md:mt-24 pt-8 border-t border-[color:var(--fx-border-card)] flex items-center justify-between">
+          <Link href="/#ux" className="text-[12px] font-medium leading-5 text-[color:var(--fx-fg-muted)]">
             ← Back to Work
           </Link>
-          <span className="text-muted text-[12px]">© 2026 蔡言</span>
+          <span className="text-[11px] font-medium leading-5 text-[color:var(--fx-fg-muted)]">© 2026 蔡言</span>
         </div>
 
       </article>
@@ -319,7 +318,7 @@ function Section({
 }) {
   return (
     <section id={id} className="scroll-mt-24">
-      <h2 className="text-fg text-[22px] md:text-[26px] font-semibold tracking-[-0.02em] leading-[1.25] mb-6 md:mb-8">
+      <h2 className="mb-6 md:mb-8 text-[20px] font-black leading-5 text-[color:var(--fx-fg)]">
         {label}
       </h2>
       <div className="flex flex-col gap-5">{children}</div>
@@ -330,7 +329,7 @@ function Section({
 function SubSection({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div className="flex flex-col gap-3 pt-7 first:pt-0">
-      <h3 className="text-fg text-[17px] md:text-[19px] font-semibold tracking-[-0.01em] leading-[1.3]">
+      <h3 className="text-[15px] font-semibold leading-6 tracking-[-0.005em] text-[color:var(--fx-fg)]">
         {title}
       </h3>
       {children}
@@ -375,43 +374,42 @@ function WorkflowTable() {
   ];
 
   const thStyle: React.CSSProperties = {
-    fontFamily: "var(--font-sf-pro)",
+    fontFamily: "var(--font-pingfang)",
     fontSize: 10,
     letterSpacing: "0.2em",
     textTransform: "uppercase",
-    color: "var(--color-muted)",
+    color: "var(--fx-fg-muted)",
     padding: "10px 14px",
     textAlign: "left",
     fontWeight: 500,
   };
 
   const tdStyle: React.CSSProperties = {
-    fontFamily: "var(--font-siyuan)",
+    fontFamily: "var(--font-pingfang)",
     fontSize: 13,
     lineHeight: 1.7,
-    letterSpacing: "-0.1px",
     padding: "12px 14px",
     verticalAlign: "top",
-    color: "var(--color-secondary)",
+    color: "var(--fx-fg-muted)",
+    fontWeight: 500,
   };
 
   const tdPhaseStyle: React.CSSProperties = {
     ...tdStyle,
-    fontFamily: "var(--font-sf-pro)",
-    fontSize: 12,
-    color: "var(--color-fg)",
-    fontWeight: 500,
+    fontSize: 13,
+    color: "var(--fx-fg)",
+    fontWeight: 600,
     whiteSpace: "nowrap",
   };
 
   return (
-    <div className="border border-edge overflow-x-auto">
+    <div className="border border-[color:var(--fx-border-card)] overflow-x-auto">
       <table style={{ width: "100%", borderCollapse: "collapse", minWidth: 480 }}>
         <thead>
-          <tr style={{ borderBottom: "1px solid var(--color-edge)" }}>
+          <tr style={{ borderBottom: "1px solid var(--fx-border-card)" }}>
             <th style={{ ...thStyle, width: "28%" }}>工作流阶段</th>
-            <th style={{ ...thStyle, borderLeft: "1px solid var(--color-edge)" }}>核心问题</th>
-            <th style={{ ...thStyle, borderLeft: "1px solid var(--color-edge)" }}>设计机会</th>
+            <th style={{ ...thStyle, borderLeft: "1px solid var(--fx-border-card)" }}>核心问题</th>
+            <th style={{ ...thStyle, borderLeft: "1px solid var(--fx-border-card)" }}>设计机会</th>
           </tr>
         </thead>
         <tbody>
@@ -419,8 +417,8 @@ function WorkflowTable() {
             <tr
               key={row.phase}
               style={{
-                borderBottom: i < rows.length - 1 ? "1px solid var(--color-edge)" : "none",
-                background: row.focus ? "var(--color-surface)" : "transparent",
+                borderBottom: i < rows.length - 1 ? "1px solid var(--fx-border-card)" : "none",
+                background: row.focus ? "var(--fx-surface-subtle)" : "transparent",
               }}
             >
               <td style={tdPhaseStyle}>
@@ -432,8 +430,8 @@ function WorkflowTable() {
                       fontSize: 9,
                       letterSpacing: "0.12em",
                       textTransform: "uppercase",
-                      color: "var(--color-accent)",
-                      fontFamily: "var(--font-sf-pro)",
+                      color: "var(--fx-fg)",
+                      fontFamily: "var(--font-pingfang)",
                     }}
                   >
                     最耗时
@@ -442,8 +440,8 @@ function WorkflowTable() {
                 <br style={row.focus ? undefined : { display: "none" }} />
                 {row.phase}
               </td>
-              <td style={{ ...tdStyle, borderLeft: "1px solid var(--color-edge)" }}>{row.problem}</td>
-              <td style={{ ...tdStyle, borderLeft: "1px solid var(--color-edge)" }}>{row.opportunity}</td>
+              <td style={{ ...tdStyle, borderLeft: "1px solid var(--fx-border-card)" }}>{row.problem}</td>
+              <td style={{ ...tdStyle, borderLeft: "1px solid var(--fx-border-card)" }}>{row.opportunity}</td>
             </tr>
           ))}
         </tbody>
@@ -457,10 +455,10 @@ function WorkflowTable() {
 function ProblemStructure() {
   const W = 680;
   const H = 480;
-  const accent = "var(--color-accent)";
-  const fg = "var(--color-fg)";
-  const edge = "var(--color-edge)";
-  const muted = "var(--color-muted)";
+  const accent = "var(--fx-fg)";
+  const fg = "var(--fx-fg)";
+  const edge = "var(--fx-border-card)";
+  const muted = "var(--fx-fg-muted)";
 
   const stages = ["上传", "转录", "校对", "导出"];
   const boxW = 150;
@@ -499,7 +497,7 @@ function ProblemStructure() {
   ];
 
   return (
-    <div className="border border-edge bg-bg" style={{ width: "100%" }}>
+    <div className="border border-[color:var(--fx-border-card)] bg-white" style={{ width: "100%" }}>
       <svg
         viewBox={`0 0 ${W} ${H}`}
         className="w-full h-auto block"
@@ -524,7 +522,7 @@ function ProblemStructure() {
                 x={xs[i] + boxW / 2}
                 y={workflowY + boxH / 2 + 5}
                 textAnchor="middle"
-                fontFamily="var(--font-sf-pro)"
+                fontFamily="var(--font-pingfang)"
                 fontSize="14"
                 fontWeight={isHighlight ? 700 : 400}
                 fill={isHighlight ? fg : muted}
@@ -572,10 +570,10 @@ function ProblemStructure() {
 
               {/* Insight zone */}
               <rect x={zoneX} y={insightY} width={boxW} height={zoneH} fill="none" stroke={edge} strokeWidth={1} />
-              <text x={zoneCenterX} y={insightY + 28} textAnchor="middle" fontFamily="var(--font-sf-pro)" fontSize="9" letterSpacing="2" fontWeight={600} fill={muted}>
+              <text x={zoneCenterX} y={insightY + 28} textAnchor="middle" fontFamily="var(--font-pingfang)" fontSize="9" letterSpacing="2" fontWeight={600} fill={muted}>
                 {g.eyebrow}
               </text>
-              <text x={zoneCenterX} y={insightY + 60} textAnchor="middle" fontFamily="var(--font-sf-pro)" fontSize="14" fontWeight={700} fill={fg}>
+              <text x={zoneCenterX} y={insightY + 60} textAnchor="middle" fontFamily="var(--font-pingfang)" fontSize="14" fontWeight={700} fill={fg}>
                 {g.problem}
               </text>
 
@@ -599,10 +597,10 @@ function ProblemStructure() {
 
               {/* Design zone */}
               <rect x={zoneX} y={designY} width={boxW} height={zoneH} fill={fg} fillOpacity={0.06} stroke={edge} strokeWidth={1} />
-              <text x={zoneCenterX} y={designY + 28} textAnchor="middle" fontFamily="var(--font-sf-pro)" fontSize="9" letterSpacing="2" fontWeight={600} fill={accent}>
+              <text x={zoneCenterX} y={designY + 28} textAnchor="middle" fontFamily="var(--font-pingfang)" fontSize="9" letterSpacing="2" fontWeight={600} fill={accent}>
                 {g.designEyebrow}
               </text>
-              <text x={zoneCenterX} y={designY + 60} textAnchor="middle" fontFamily="var(--font-sf-pro)" fontSize="14" fontWeight={700} fill={fg}>
+              <text x={zoneCenterX} y={designY + 60} textAnchor="middle" fontFamily="var(--font-pingfang)" fontSize="14" fontWeight={700} fill={fg}>
                 {g.designTitle}
               </text>
             </g>
@@ -638,11 +636,11 @@ function CompetitiveMatrix() {
     anchor?: "start" | "end" | "middle";
     dy?: number;
   }[] = [
-    { name: "Descript", logo: "/Descripts_logo.jpeg", x: 90, y: 32, dy: -18 },
-    { name: "Otter", logo: "/Otter_logo.jpeg", x: 72, y: 12, dy: 22 },
-    { name: "VEED", logo: "/Veed_logo.png", x: 36, y: 62, dy: -18 },
-    { name: "Submagic", logo: "/submagic_logo.jpg", x: 14, y: 92, dy: 22 },
-    { name: "Captions", logo: "/Captions_logo.jpg", x: 24, y: 78, dy: 22 },
+    { name: "Descript", logo: "/subflow/Descripts_logo.jpeg", x: 90, y: 32, dy: -18 },
+    { name: "Otter", logo: "/subflow/Otter_logo.jpeg", x: 72, y: 12, dy: 22 },
+    { name: "VEED", logo: "/subflow/Veed_logo.png", x: 36, y: 62, dy: -18 },
+    { name: "Submagic", logo: "/subflow/submagic_logo.jpg", x: 14, y: 92, dy: 22 },
+    { name: "Captions", logo: "/subflow/Captions_logo.jpg", x: 24, y: 78, dy: 22 },
   ];
 
   const logoR = 12;
@@ -672,7 +670,7 @@ function CompetitiveMatrix() {
           x={(x1 + x2) / 2}
           y={H - 14}
           textAnchor="middle"
-          fontFamily="var(--font-sf-pro)"
+          fontFamily="var(--font-pingfang)"
           fontSize="11"
           fill="var(--color-muted)"
           letterSpacing="1"
@@ -683,7 +681,7 @@ function CompetitiveMatrix() {
           x={16}
           y={(y1 + y2) / 2}
           textAnchor="middle"
-          fontFamily="var(--font-sf-pro)"
+          fontFamily="var(--font-pingfang)"
           fontSize="11"
           fill="var(--color-muted)"
           letterSpacing="1"
@@ -693,9 +691,9 @@ function CompetitiveMatrix() {
         </text>
 
         {/* axis end markers */}
-        <text x={x1 + 4} y={y2 - 6} fontFamily="var(--font-sf-pro)" fontSize="9" fill="var(--color-muted)" letterSpacing="1">低</text>
-        <text x={x2 - 4} y={y2 - 6} textAnchor="end" fontFamily="var(--font-sf-pro)" fontSize="9" fill="var(--color-muted)" letterSpacing="1">高</text>
-        <text x={x1 + 6} y={y1 + 10} fontFamily="var(--font-sf-pro)" fontSize="9" fill="var(--color-muted)" letterSpacing="1">高</text>
+        <text x={x1 + 4} y={y2 - 6} fontFamily="var(--font-pingfang)" fontSize="9" fill="var(--color-muted)" letterSpacing="1">低</text>
+        <text x={x2 - 4} y={y2 - 6} textAnchor="end" fontFamily="var(--font-pingfang)" fontSize="9" fill="var(--color-muted)" letterSpacing="1">高</text>
+        <text x={x1 + 6} y={y1 + 10} fontFamily="var(--font-pingfang)" fontSize="9" fill="var(--color-muted)" letterSpacing="1">高</text>
 
         {/* clip paths for logo circles */}
         <defs>
@@ -739,7 +737,7 @@ function CompetitiveMatrix() {
                 x={labelX}
                 y={labelY}
                 textAnchor="middle"
-                fontFamily="var(--font-sf-pro)"
+                fontFamily="var(--font-pingfang)"
                 fontSize="11"
                 fontWeight={500}
                 fill="var(--color-fg)"
