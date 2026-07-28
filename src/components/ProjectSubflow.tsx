@@ -56,6 +56,8 @@ export default function ProjectSubflow() {
               alt="Subflow — 项目列表"
               fill
               sizes="(max-width: 700px) 45vw, 280px"
+              quality={80}
+              priority
               className="object-cover"
             />
           </div>
@@ -65,6 +67,7 @@ export default function ProjectSubflow() {
               alt="Subflow — 字幕转录编辑器"
               fill
               sizes="(max-width: 700px) 45vw, 280px"
+              quality={80}
               className="object-cover"
             />
           </div>

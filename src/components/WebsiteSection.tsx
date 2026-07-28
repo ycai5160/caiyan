@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import Image from "next/image";
 import { Swiper, SwiperSlide } from "swiper/react";
 import type { Swiper as SwiperClass } from "swiper";
 import { Keyboard } from "swiper/modules";
@@ -87,7 +88,7 @@ export default function WebsiteSection() {
           onBreakpoint={syncBounds}
           className="[&_.swiper-wrapper]:cursor-grab [&_.swiper-wrapper]:active:cursor-grabbing"
         >
-          {projects.map((p) => (
+          {projects.map((p, i) => (
             <SwiperSlide key={p.slug}>
               <a
                 href={p.url}
@@ -98,14 +99,16 @@ export default function WebsiteSection() {
               >
                 <div className="rounded-[6px] border border-[color:var(--fx-border-card)] bg-white p-[4px] shadow-[0_0_2px_0_rgba(0,0,0,0.1)]">
                   <div className="relative aspect-[3/4] w-full overflow-hidden rounded-[4px] border border-[#ececec]">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
+                    <Image
                       src={p.thumbnail}
                       alt={p.title}
-                      loading="lazy"
-                      decoding="async"
+                      fill
+                      sizes="(max-width: 640px) 77vw, 330px"
+                      loading={i < 2 ? "eager" : "lazy"}
+                      fetchPriority={i === 0 ? "high" : undefined}
+                      quality={85}
                       draggable={false}
-                      className="absolute inset-0 h-full w-full object-cover"
+                      className="object-cover"
                     />
                     <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-black/20 opacity-0 transition-opacity duration-300 ease-out group-hover:opacity-100">
                       <span className="inline-flex scale-70 items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-[11px] font-medium leading-4 text-[color:var(--fx-fg)] shadow-[0_1px_2px_0_rgba(0,0,0,0.08)] transition-transform duration-[280ms] ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:scale-100">
