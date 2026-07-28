@@ -55,8 +55,8 @@ export default function ProjectSubflow() {
               src="/subflow/subflow-preview-1.png"
               alt="Subflow — 项目列表"
               fill
-              sizes="(max-width: 700px) 45vw, 280px"
-              quality={80}
+              sizes="(max-width: 700px) 50vw, 320px"
+              quality={95}
               priority
               className="object-cover"
             />
@@ -66,8 +66,8 @@ export default function ProjectSubflow() {
               src="/subflow/subflow-preview-2.png"
               alt="Subflow — 字幕转录编辑器"
               fill
-              sizes="(max-width: 700px) 45vw, 280px"
-              quality={80}
+              sizes="(max-width: 700px) 50vw, 320px"
+              quality={95}
               className="object-cover"
             />
           </div>

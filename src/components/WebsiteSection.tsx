@@ -103,10 +103,10 @@ export default function WebsiteSection() {
                       src={p.thumbnail}
                       alt={p.title}
                       fill
-                      sizes="(max-width: 640px) 77vw, 330px"
+                      sizes="(max-width: 640px) 100vw, 400px"
                       loading={i < 2 ? "eager" : "lazy"}
                       fetchPriority={i === 0 ? "high" : undefined}
-                      quality={85}
+                      quality={95}
                       draggable={false}
                       className="object-cover"
                     />
