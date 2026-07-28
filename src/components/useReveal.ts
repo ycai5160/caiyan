@@ -72,7 +72,7 @@ export function useReveal<T extends HTMLElement>({
 
       gsap.to(items, tween);
     },
-    { scope: scope as RefObject<HTMLElement>, dependencies: deps }
+    { scope: scope as RefObject<HTMLElement>, dependencies: [...deps] }
   );
 
   return scope;
