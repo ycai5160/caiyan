@@ -104,8 +104,8 @@ export default function WebsiteSection() {
                       alt={p.title}
                       fill
                       sizes="(max-width: 640px) 100vw, 400px"
-                      loading={i < 2 ? "eager" : "lazy"}
-                      fetchPriority={i === 0 ? "high" : undefined}
+                      loading="eager"
+                      fetchPriority={i === 0 ? "high" : "low"}
                       quality={95}
                       draggable={false}
                       className="object-cover"
