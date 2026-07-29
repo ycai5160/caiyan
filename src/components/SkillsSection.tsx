@@ -124,7 +124,7 @@ function ToolTile({ tool }: { tool: Tool }) {
         alt={tool.label}
         width={64}
         height={64}
-        loading="lazy"
+        loading="eager"
         decoding="async"
         draggable={false}
         className={

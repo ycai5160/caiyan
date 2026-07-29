@@ -31,8 +31,8 @@ type Options = {
  * curve, honouring `prefers-reduced-motion`.
  */
 export function useReveal<T extends HTMLElement>({
-  stagger = 0.08,
-  duration = 0.9,
+  stagger = 0.14,
+  duration = 1.0,
   delay = 0,
   start = "top 85%",
   immediate = false,
@@ -53,16 +53,23 @@ export function useReveal<T extends HTMLElement>({
         return;
       }
 
+      // If the layout.tsx safety-net timer already unlocked content (bundle
+      // was slow), leave the items visible instead of hiding-then-revealing.
+      if (!document.documentElement.classList.contains("reveal-pending")) {
+        gsap.set(items, { clearProps: "all" });
+        return;
+      }
+
       // Start from the CSS pre-hide baseline. Explicit gsap.set guarantees the
       // tween begins from a known state even after a branch remount.
-      gsap.set(items, { opacity: 0, y: 24 });
+      gsap.set(items, { opacity: 0, y: 40 });
 
       const tween: gsap.TweenVars = {
         opacity: 1,
         y: 0,
         duration,
         ease: "expo.out",
-        stagger,
+        stagger: { each: stagger, from: "start" },
         delay,
       };
 

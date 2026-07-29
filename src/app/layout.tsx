@@ -47,6 +47,14 @@ export default function RootLayout({
       className={`${pingFang.variable} ${geist.variable} ${plusJakarta.variable}`}
       suppressHydrationWarning
     >
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "(function(){var d=document.documentElement;d.classList.add('reveal-pending');setTimeout(function(){d.classList.remove('reveal-pending')},1500)})();",
+          }}
+        />
+      </head>
       <body>
         <LenisProvider>{children}</LenisProvider>
         <Analytics />

@@ -105,7 +105,7 @@ export default function WebsiteSection() {
                       fill
                       sizes="(max-width: 640px) 100vw, 400px"
                       loading="eager"
-                      fetchPriority={i === 0 ? "high" : "low"}
+                      fetchPriority={i === 0 ? "high" : undefined}
                       quality={95}
                       draggable={false}
                       className="object-cover"

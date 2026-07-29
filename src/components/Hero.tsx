@@ -50,7 +50,6 @@ export default function Hero() {
   const [playedOnMount, setPlayedOnMount] = useState(false);
   const scope = useReveal<HTMLElement>({
     immediate: true,
-    stagger: 0.09,
     delay: 0.05,
     deps: [isDesktop],
   });

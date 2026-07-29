@@ -248,14 +248,17 @@
   transform: translate(-50%, 0) rotate(45deg);
 }
 
-/* ─── Reveal-on-enter — pre-hidden until useReveal animates them in ─── */
-[data-reveal] {
+/* ─── Reveal-on-enter — pre-hidden only while `.reveal-pending` is set on
+   the root. An inline script in layout.tsx adds the class before first paint
+   and removes it after a 1.5s deadline, so content is guaranteed to appear
+   even if the GSAP bundle is slow to hydrate. ─── */
+.reveal-pending [data-reveal] {
   opacity: 0;
-  transform: translate3d(0, 24px, 0);
+  transform: translate3d(0, 40px, 0);
   will-change: opacity, transform;
 }
 @media (prefers-reduced-motion: reduce) {
-  [data-reveal] {
+  .reveal-pending [data-reveal] {
     opacity: 1;
     transform: none;
     will-change: auto;
