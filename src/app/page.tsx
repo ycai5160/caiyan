@@ -1,5 +1,5 @@
 import Nav from "@/components/Nav";
-import Hero from "@/components/Hero";
+import Hero from "@/components/hero/Hero";
 import ProjectSubflow from "@/components/ProjectSubflow";
 import WebsiteSection from "@/components/WebsiteSection";
 import SkillsSection from "@/components/SkillsSection";

@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import AiWorkflow from "@/components/AiWorkflow";
-import DesignPreview from "@/components/DesignPreview";
-import HeroCard from "@/components/HeroCard";
-import PaperStack from "@/components/PaperStack";
+import AiWorkflow from "@/components/hero/AiWorkflow";
+import DesignPreview from "@/components/hero/DesignPreview";
+import HeroCard from "@/components/hero/HeroCard";
+import PaperStack from "@/components/hero/PaperStack";
 
 export const metadata: Metadata = {
   title: "Components · 蔡言",
