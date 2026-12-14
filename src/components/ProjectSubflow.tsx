@@ -52,7 +52,7 @@ export default function ProjectSubflow() {
         <div className="flex items-center justify-center gap-2.5">
           <div className="relative aspect-[1440/1024] flex-1 min-w-0 overflow-hidden rounded-[4px] shadow-[0_0_30px_-5px_rgba(12,12,13,0.1)]">
             <Image
-              src="/subflow/subflow-preview-1.png"
+              src="/subflow/subflow-preview-1.webp"
               alt="Subflow — 项目列表"
               fill
               sizes="(max-width: 700px) 50vw, 320px"
@@ -63,7 +63,7 @@ export default function ProjectSubflow() {
           </div>
           <div className="relative aspect-[1440/1024] flex-1 min-w-0 overflow-hidden rounded-[4px] shadow-[0_0_30px_-5px_rgba(12,12,13,0.1)]">
             <Image
-              src="/subflow/subflow-preview-2.png"
+              src="/subflow/subflow-preview-2.webp"
               alt="Subflow — 字幕转录编辑器"
               fill
               sizes="(max-width: 700px) 50vw, 320px"

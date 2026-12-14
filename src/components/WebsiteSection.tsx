@@ -10,14 +10,14 @@ import SectionLabel from "./SectionLabel";
 import { useReveal } from "./useReveal";
 
 const projects = [
-  { slug: "sopu",       title: "Solara Processing Unit", thumbnail: "/thumbnails/01_thumbnail_Sopu.png",       url: "https://ycai5160.github.io/Sopu_backup/" },
-  { slug: "rankchain",  title: "RankChain",              thumbnail: "/thumbnails/02_thumbnail_rankchain.png",  url: "https://rankchain.netlify.app/" },
-  { slug: "infolaunch", title: "Info.Launch",            thumbnail: "/thumbnails/03_thumbnail_infolaunch.png", url: "https://infolaunch.netlify.app/" },
-  { slug: "privai",     title: "PrivAI",                 thumbnail: "/thumbnails/04_thumbnail_privai.png",     url: "https://privaiagent.netlify.app/" },
-  { slug: "lolforge",   title: "lol.Forge",              thumbnail: "/thumbnails/05_thumbnail_lolforge.png",   url: "https://lolforge.netlify.app/" },
-  { slug: "pulse",      title: "Pulse",                  thumbnail: "/thumbnails/06_thumbnail_pulse.png",      url: "https://designer789.github.io/Pulse/" },
-  { slug: "credhub",    title: "Cred.Hub",               thumbnail: "/thumbnails/07_thumbnail_credhub.png",    url: "https://credhubprotocol.netlify.app/" },
-  { slug: "sonicai",    title: "Sonic AI",               thumbnail: "/thumbnails/08_thumbnail_sonicai.png",    url: "https://designer789.github.io/Sonic-AI/" },
+  { slug: "sopu",       title: "Solara Processing Unit", thumbnail: "/thumbnails/01_thumbnail_Sopu.webp",       url: "https://ycai5160.github.io/Sopu_backup/" },
+  { slug: "rankchain",  title: "RankChain",              thumbnail: "/thumbnails/02_thumbnail_rankchain.webp",  url: "https://rankchain.netlify.app/" },
+  { slug: "infolaunch", title: "Info.Launch",            thumbnail: "/thumbnails/03_thumbnail_infolaunch.webp", url: "https://infolaunch.netlify.app/" },
+  { slug: "privai",     title: "PrivAI",                 thumbnail: "/thumbnails/04_thumbnail_privai.webp",     url: "https://privaiagent.netlify.app/" },
+  { slug: "lolforge",   title: "lol.Forge",              thumbnail: "/thumbnails/05_thumbnail_lolforge.webp",   url: "https://lolforge.netlify.app/" },
+  { slug: "pulse",      title: "Pulse",                  thumbnail: "/thumbnails/06_thumbnail_pulse.webp",      url: "https://designer789.github.io/Pulse/" },
+  { slug: "credhub",    title: "Cred.Hub",               thumbnail: "/thumbnails/07_thumbnail_credhub.webp",    url: "https://credhubprotocol.netlify.app/" },
+  { slug: "sonicai",    title: "Sonic AI",               thumbnail: "/thumbnails/08_thumbnail_sonicai.webp",    url: "https://designer789.github.io/Sonic-AI/" },
 ];
 
 const pad = (n: number) => String(n).padStart(2, "0");
