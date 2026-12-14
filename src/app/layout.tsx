@@ -14,8 +14,11 @@ import LenisProvider from "@/components/LenisProvider";
 const pingFang = Noto_Sans_SC({
   // CJK fonts have too many unicode-range chunks to preload sensibly; the
   // browser lazy-fetches only the subranges whose glyphs appear on the page.
+  // `subsets: ["latin"]` ensures the Latin unicode-range chunks are included
+  // too — without it, Latin text would fall back to system fonts.
   preload: false,
-  weight: ["400", "500", "600", "700", "900"],
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700", "900"],
   variable: "--pingfang-sc",
   display: "swap",
 });
