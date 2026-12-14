@@ -18,7 +18,7 @@ const pingFang = Noto_Sans_SC({
   // too — without it, Latin text would fall back to system fonts.
   preload: false,
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700", "900"],
+  weight: ["200", "300", "400", "500", "700", "900"],
   variable: "--pingfang-sc",
   display: "swap",
 });
