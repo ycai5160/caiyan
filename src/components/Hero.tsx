@@ -40,7 +40,13 @@ function useMinWidth(px: number) {
       return () => mq.removeEventListener("change", cb);
     },
     () => window.matchMedia(`(min-width: ${px}px)`).matches,
-    () => false // SSR default: assume mobile
+    // SSR default: assume desktop. Static export has no viewport info at build
+    // time; defaulting to the mobile EffectCards stack means desktop users see
+    // only card 1 (top of stack) until hydration swaps in the grid. Desktop is
+    // the portfolio's primary audience, so we optimise for that path; mobile
+    // users briefly see a cramped 3-col layout before hydration flips to the
+    // swiper.
+    () => true
   );
 }
 

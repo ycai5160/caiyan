@@ -71,15 +71,12 @@ export default function WebsiteSection() {
       <div data-reveal className="relative select-none">
         <Swiper
           modules={[Keyboard]}
-          slidesPerView={1.3}
+          slidesPerView="auto"
           spaceBetween={12}
           speed={520}
           keyboard={{ enabled: true }}
           grabCursor
           allowTouchMove
-          breakpoints={{
-            640: { slidesPerView: 2, spaceBetween: 12 },
-          }}
           onSwiper={(s) => {
             swiperRef.current = s;
             syncBounds(s);
@@ -89,7 +86,10 @@ export default function WebsiteSection() {
           className="[&_.swiper-wrapper]:cursor-grab [&_.swiper-wrapper]:active:cursor-grabbing"
         >
           {projects.map((p, i) => (
-            <SwiperSlide key={p.slug}>
+            // Slide widths are CSS-driven (auto mode) so they're correct at
+            // first paint — prevents the "only 1 slide visible" flash on
+            // desktop while Swiper's breakpoints JS hasn't applied yet.
+            <SwiperSlide key={p.slug} className="!w-[77%] sm:!w-[calc(50%-6px)]">
               <a
                 href={p.url}
                 target="_blank"
