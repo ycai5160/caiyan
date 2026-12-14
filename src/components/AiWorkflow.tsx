@@ -186,6 +186,9 @@ export default function AiWorkflow({
         src="/hero/workflow-screenshot.png"
         alt=""
         aria-hidden
+        loading="eager"
+        fetchPriority="high"
+        decoding="async"
         style={{
           position: "absolute",
           top: 27,

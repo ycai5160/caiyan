@@ -48,6 +48,12 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <head>
+        <link
+          rel="preload"
+          as="image"
+          href="/hero/workflow-screenshot.png"
+          fetchPriority="high"
+        />
         <script
           dangerouslySetInnerHTML={{
             __html:
