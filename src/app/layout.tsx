@@ -1,21 +1,23 @@
 import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/next";
-import { Geist, Plus_Jakarta_Sans } from "next/font/google";
-import localFont from "next/font/local";
+import { Geist, Plus_Jakarta_Sans, Noto_Sans_SC } from "next/font/google";
 import "./globals.css";
 import LenisProvider from "@/components/LenisProvider";
 
-const pingFang = localFont({
+// CJK font. Google Fonts splits Noto Sans SC by unicode-range so the browser
+// only downloads the subranges with glyphs used on the page — vastly cheaper
+// than shipping full-weight PingFang TTFs. Variable name is kept as
+// `--pingfang-sc` so existing CSS/components don't need to change; the
+// fallback chain in globals.css still names "PingFang SC" first for systems
+// that have it locally. Weights match what the UI actually uses: 400 (body
+// default), 500, 600, 700, 900.
+const pingFang = Noto_Sans_SC({
+  // CJK fonts have too many unicode-range chunks to preload sensibly; the
+  // browser lazy-fetches only the subranges whose glyphs appear on the page.
+  preload: false,
+  weight: ["400", "500", "600", "700", "900"],
   variable: "--pingfang-sc",
   display: "swap",
-  src: [
-    { path: "../../public/fonts/PingFang-ExtraLight.ttf", weight: "200", style: "normal" },
-    { path: "../../public/fonts/PingFang-Light.ttf",      weight: "300", style: "normal" },
-    { path: "../../public/fonts/PingFang-Regular.ttf",    weight: "400", style: "normal" },
-    { path: "../../public/fonts/PingFang-Medium.ttf",     weight: "500", style: "normal" },
-    { path: "../../public/fonts/PingFang-Bold.ttf",       weight: "700", style: "normal" },
-    { path: "../../public/fonts/PingFang-Heavy.ttf",      weight: "900", style: "normal" },
-  ],
 });
 
 const geist = Geist({
