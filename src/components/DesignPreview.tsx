@@ -560,8 +560,6 @@ function BottomBar({ phase }: { phase: Phase }) {
                 src="/design-toolbar/dev-mode.svg"
                 alt=""
                 aria-hidden
-                loading="eager"
-                fetchPriority="high"
                 decoding="async"
                 style={{ width: 10, height: 10, display: "block" }}
               />
@@ -648,8 +646,6 @@ function ToolButton({
           src={`/design-toolbar/${icon}`}
           alt=""
           aria-hidden
-          loading="eager"
-          fetchPriority="high"
           decoding="async"
           style={{
             width: 10,
@@ -674,8 +670,6 @@ function ToolButton({
             src={`/design-toolbar/${chevronIcon}`}
             alt=""
             aria-hidden
-            loading="eager"
-            fetchPriority="high"
             decoding="async"
             style={{
               width: 10,

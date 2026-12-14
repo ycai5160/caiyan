@@ -57,7 +57,6 @@ export default function ProjectSubflow() {
               fill
               sizes="(max-width: 700px) 50vw, 320px"
               quality={95}
-              priority
               className="object-cover"
             />
           </div>
@@ -68,8 +67,6 @@ export default function ProjectSubflow() {
               fill
               sizes="(max-width: 700px) 50vw, 320px"
               quality={95}
-              loading="eager"
-              fetchPriority="high"
               className="object-cover"
             />
           </div>

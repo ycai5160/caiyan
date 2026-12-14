@@ -85,7 +85,7 @@ export default function WebsiteSection() {
           onBreakpoint={syncBounds}
           className="[&_.swiper-wrapper]:cursor-grab [&_.swiper-wrapper]:active:cursor-grabbing"
         >
-          {projects.map((p, i) => (
+          {projects.map((p) => (
             // Slide widths are CSS-driven (auto mode) so they're correct at
             // first paint — prevents the "only 1 slide visible" flash on
             // desktop while Swiper's breakpoints JS hasn't applied yet.
@@ -104,8 +104,6 @@ export default function WebsiteSection() {
                       alt={p.title}
                       fill
                       sizes="(max-width: 640px) 100vw, 400px"
-                      loading="eager"
-                      fetchPriority={i === 0 ? "high" : undefined}
                       quality={95}
                       draggable={false}
                       className="object-cover"
