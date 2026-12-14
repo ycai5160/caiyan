@@ -10,7 +10,7 @@ import AiWorkflow from "./AiWorkflow";
 import DesignPreview from "./DesignPreview";
 import HeroCard, { type HeroCardTone } from "./HeroCard";
 import PaperStack from "./PaperStack";
-import { useReveal } from "./useReveal";
+import { useReveal } from "../useReveal";
 
 type VisualProps = { state?: "rest" | "hover"; playSequence?: boolean };
 type VisualComponent = (props: VisualProps) => React.ReactElement;
