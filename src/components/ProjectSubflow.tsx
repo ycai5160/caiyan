@@ -38,7 +38,7 @@ export default function ProjectSubflow() {
           </div>
 
           <p className="text-[14px] font-medium leading-6 text-[color:var(--fx-fg-muted)]">
-            覆盖音视频 AI 转录、校对与样式编辑的一体化字幕工具，帮助视频创作者高效生成字幕。项目产出包括用户研究、洞察提取、问题定义及交互方案设计。使用Claude Code将核心流程转化为高保真可交互原型。
+          覆盖音视频 AI 转录、校对与编辑功能的字幕工具。使用Figma与Claude Code快速搭建高保真可交互原型。
           </p>
         </div>
       </div>

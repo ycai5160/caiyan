@@ -22,9 +22,9 @@ type Card = {
 };
 
 const cards: Card[] = [
-  { tone: "purple", title: "需求分析与问题定义", Visual: PaperStack },
+  { tone: "purple", title: "需求分析与方案探索", Visual: PaperStack },
   { tone: "blue", title: "交互设计与规范", Visual: DesignPreview },
-  { tone: "green", title: "AI 工作流", Visual: AiWorkflow },
+  { tone: "green", title: "AI原型搭建", Visual: AiWorkflow },
 ];
 
 // Only ONE branch mounts at a time — each visual contains SVG defs with static
@@ -69,19 +69,14 @@ export default function Hero() {
   return (
     <section ref={scope} aria-labelledby="hero-title" className="w-full">
       <div className="flex flex-col items-center gap-5 overflow-clip px-2.5 pt-20 pb-8 text-center sm:gap-6 sm:pt-32">
+        
         <h1
           id="hero-title"
           data-reveal
-          className="whitespace-nowrap font-[family-name:var(--font-jakarta)] font-semibold leading-none tracking-[-0.03em] text-[color:var(--fx-fg)] text-[clamp(24px,8vw,40px)]"
-        >
-          From Design to live.
-        </h1>
-        <p
-          data-reveal
           className="text-[clamp(16px,4.5vw,20px)] font-black leading-tight text-[color:var(--fx-fg)]"
         >
-          从体验设计到产品落地
-        </p>
+          AI全栈设计工作流
+        </h1>
       </div>
 
       {isDesktop ? (

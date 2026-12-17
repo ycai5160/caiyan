@@ -62,7 +62,7 @@ export default function WebsiteSection() {
           </div>
 
           <p className="text-[14px] font-medium leading-6 text-[color:var(--fx-fg-muted)]">
-          面向Web3创新项目的营销代理公司，客户覆盖工具、NFT、基础设施等项目类型。作为网页设计师，针对不同项目目标，设计Logo、Banner、网页并部署发布。
+          面向Web3项目的营销代理公司，客户覆盖工具、NFT、基础设施等项目类型。作为网页设计师，针对不同项目目标，设计Logo、Banner、网页。所有项目使用Figma与Cursor设计与开发。
           </p>
         </div>
       </div>
