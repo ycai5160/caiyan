@@ -68,12 +68,12 @@ export default function Hero() {
 
   return (
     <section ref={scope} aria-labelledby="hero-title" className="w-full">
-      <div className="flex flex-col items-center gap-5 overflow-clip px-2.5 pt-20 pb-8 text-center sm:gap-6 sm:pt-32">
+      <div className="flex flex-col items-center gap-5 overflow-clip px-2.5 pt-32 pb-8 text-center sm:gap-6">
         
         <h1
           id="hero-title"
           data-reveal
-          className="text-[clamp(16px,4.5vw,20px)] font-black leading-tight text-[color:var(--fx-fg)]"
+          className="text-[clamp(24px,7vw,40px)] font-black leading-tight tracking-tight text-[color:var(--fx-fg)]"
         >
           AI全栈设计工作流
         </h1>
